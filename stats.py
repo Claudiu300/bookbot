@@ -1,5 +1,8 @@
+import sys
+
 def get_book_text():
-    with open("books/frankenstein.txt") as f:
+    path_to_book = sys.argv[1]
+    with open(f"{path_to_book}") as f:
         file_contents = f.read()
     
     return file_contents
@@ -36,3 +39,25 @@ def sort_letters():
 
 def sort_on(char_dict):
     return char_dict["num"]
+
+def print_report():
+    if len(sys.argv) < 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+    
+    book_path = sys.argv[1]
+
+    print("============ BOOKBOT ============")
+    print(f"Analyzing book found at {book_path}")
+
+    print("----------- Word Count ----------")
+    print(f"Found {get_num_words()} total words")
+
+    print("--------- Character Count -------")
+    letter_count_list = sort_letters()
+
+    for letter in letter_count_list:
+        if letter["char"].isalpha():
+            print(f"{letter["char"]}: {letter["num"]}")
+    
+    print("============= END ===============")
